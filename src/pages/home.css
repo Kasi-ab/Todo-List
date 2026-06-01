@@ -1,0 +1,435 @@
+/* ============================
+   HOME PAGE
+   ============================ */
+.home-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 24px 0 60px;
+}
+
+.home-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================
+   HEADER
+   ============================ */
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.header-logo-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4a6fa5;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.new-task-btn {
+  padding: 10px 22px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  background-color: #4a6fa5;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.new-task-btn:hover {
+  background-color: #3d5f8f;
+}
+
+.new-task-btn:active {
+  transform: scale(0.97);
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #fee;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+/* ============================
+   SEARCH BAR
+   ============================ */
+.search-bar-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  background: #fff;
+  border: 1.5px solid #ddd;
+  border-radius: 12px;
+  color: #333;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-bar::placeholder {
+  color: #bbb;
+}
+
+.search-bar:focus {
+  border-color: #6b8cc7;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bbb;
+  pointer-events: none;
+}
+
+/* ============================
+   FILTER TABS
+   ============================ */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+  color: #333;
+}
+
+.filter-tab-active {
+  color: #4a6fa5;
+  font-weight: 600;
+}
+
+.filter-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #eee;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.filter-tab-active .filter-tab-count {
+  background: #dbe5f4;
+  color: #4a6fa5;
+}
+
+/* ============================
+   TODO LIST
+   ============================ */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.todo-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-size: 15px;
+}
+
+/* ============================
+   TODO CARD
+   ============================ */
+.todo-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.todo-card:hover {
+  border-color: #ccc;
+}
+
+/* Status circle */
+.status-circle {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  background: transparent;
+  padding: 0;
+}
+
+.status-circle:hover {
+  border-color: #4a6fa5;
+}
+
+.status-circle.completed {
+  border-color: #4a6fa5;
+  background: #4a6fa5;
+}
+
+.status-circle.completed .check-icon {
+  color: #fff;
+  font-size: 14px !important;
+}
+
+.status-circle.archived {
+  border-style: dashed;
+  border-color: #bbb;
+  opacity: 0.6;
+}
+
+/* Card content */
+.todo-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.todo-card.status-completed .todo-card-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-card.status-archived .todo-card-title {
+  color: #aaa;
+}
+
+.todo-card-desc {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+}
+
+/* Card actions */
+.todo-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.card-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.card-action-btn:hover {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.card-action-btn .MuiSvgIcon-root {
+  font-size: 18px !important;
+}
+
+/* ============================
+   MODAL
+   ============================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-container {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+  padding: 28px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.modal-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+}
+
+.modal-input,
+.modal-textarea,
+.modal-select {
+  width: 100%;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  color: #333;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.modal-input:focus,
+.modal-textarea:focus,
+.modal-select:focus {
+  border-color: #6b8cc7;
+}
+
+.modal-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.modal-select {
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-btn-cancel {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.modal-btn-cancel:hover {
+  background: #e5e5e5;
+}
+
+.modal-btn-save {
+  background: #4a6fa5;
+  color: #fff;
+}
+
+.modal-btn-save:hover {
+  background: #3d5f8f;
+}

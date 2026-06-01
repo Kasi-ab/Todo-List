@@ -1,70 +1,130 @@
-# Getting Started with Create React App
+# TodoX
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack todo list application built with **React** (frontend) and **Django REST Framework** (backend).
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **User Authentication** — Register & login with session-based auth (auto-registers new users)
+- **CRUD Operations** — Create, read, update, and delete todos
+- **Status Management** — Toggle between In Progress, Completed, and Archived
+- **Search** — Real-time search across todo titles and descriptions
+- **Filter Tabs** — Filter by All, Completed, In Progress, Archived with live counts
+- **Persistent Storage** — SQLite database via Django, data persists across sessions
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 19, React Router, MUI Icons |
+| State | React Context + useReducer |
+| Backend | Django 6, Django REST Framework |
+| Database | SQLite |
+| Styling | Vanilla CSS |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+todolist/
+├── src/                          # React frontend
+│   ├── components/
+│   │   ├── home/
+│   │   │   ├── Filters.jsx       # Filter tabs (All/Completed/InProgress/Archived)
+│   │   │   ├── Header.jsx        # Logo + New button + Logout
+│   │   │   ├── SearchBar.jsx     # Search input
+│   │   │   └── Todos.jsx         # Todo card list
+│   │   └── login/
+│   │       └── LoginCard.jsx     # Login form
+│   ├── pages/
+│   │   ├── Home.jsx              # Home page (API calls + state)
+│   │   ├── Login.jsx             # Login page
+│   │   ├── home.css              # Home styles
+│   │   └── login.css             # Login styles
+│   ├── recoil/
+│   │   └── userInfoAtom.js       # User auth context
+│   ├── App.js                    # Routes + auth guard
+│   ├── index.js                  # Entry point
+│   └── index.css                 # Global styles
+├── backend/                      # Django backend
+│   ├── api/
+│   │   ├── models.py             # Todo model
+│   │   ├── serializers.py        # DRF serializer
+│   │   ├── views.py              # Auth + CRUD views
+│   │   └── urls.py               # API routes
+│   ├── todobackend/
+│   │   ├── settings.py           # Django config
+│   │   └── urls.py               # Root URL config
+│   └── manage.py
+└── package.json
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## API Endpoints
 
-### `npm run build`
+| Method | URL | Description |
+|--------|-----|-------------|
+| POST | `/api/register/` | Register a new user |
+| POST | `/api/login/` | Login (auto-registers if new) |
+| POST | `/api/logout/` | Logout |
+| GET | `/api/todos/` | List user's todos |
+| POST | `/api/todos/` | Create a todo |
+| PUT | `/api/todos/<id>/` | Update a todo |
+| DELETE | `/api/todos/<id>/` | Delete a todo |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Node.js (v18+)
+- Python (3.10+)
+- pip
 
-### `npm run eject`
+### Setup
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone the repo**
+   ```bash
+   git clone https://github.com/Kasi-ab/Todo-List.git
+   cd Todo-List
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Install frontend dependencies**
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. **Install backend dependencies**
+   ```bash
+   pip install django djangorestframework django-cors-headers
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Run database migrations**
+   ```bash
+   cd backend
+   python manage.py migrate
+   cd ..
+   ```
 
-## Learn More
+5. **Start the backend** (port 8000)
+   ```bash
+   cd backend
+   python manage.py runserver 8000
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+6. **Start the frontend** (port 3000) — in a new terminal
+   ```bash
+   npm start
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+7. Open `http://localhost:3000` — login with any username/password (auto-registers).
 
-### Code Splitting
+## Todo Object Shape
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```json
+{
+  "id": 1,
+  "title": "Design landing page",
+  "description": "Create wireframes and mockups",
+  "status": "inprogress",
+  "created_at": "2026-05-31T17:00:00Z"
+}
+```
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Status values: `inprogress` | `completed` | `archived`
